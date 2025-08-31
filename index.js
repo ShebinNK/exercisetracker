@@ -25,7 +25,7 @@ const User = mongoose.model("User", userSchema);
 const exerciseSchema = new Schema({
   userId: { type: Schema.Types.ObjectId, ref: "User", required: true },
   description: { type: String, required: true },
-  duration: { type: String, required: true },
+  duration: { type: Number, required: true },
   date: { type: Date, required: true },
 });
 
@@ -75,9 +75,9 @@ app.post("/api/users/:_id/exercises", async (req, res) => {
     res.json({
       _id: user._id,
       username: user.username,
-      description: exercise.description,
-      duration: exercise.duration,
       date: exercise.date.toDateString(),
+      duration: exercise.duration,
+      description: exercise.description,
     });
   } catch (err) {
     console.err(err);
@@ -106,7 +106,7 @@ app.get("/api/users/:_id/logs", async (req, res) => {
       count: exercises.length,
       log: exercises.map((e) => ({
         description: e.description,
-        duration: e.duration,
+        duration: Number(e.duration),
         date: e.date.toDateString(),
       })),
     });
